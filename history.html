@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EcoTrack - History</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <!-- CHART JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="history-page">
+
+    <!-- BACK BUTTON -->
+
+    <div
+        class="back-btn"
+        onclick="window.location.href='index.html'"
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Dashboard
+
+    </div>
+
+    <!-- HEADER -->
+
+    <div class="history-header">
+
+        <div>
+
+            <h1>
+                History & Trends
+            </h1>
+
+            <p>
+                View your sustainability journey and progress
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="history-cards">
+
+        <div class="history-card">
+
+            <div class="history-icon blue">
+
+                <i class="fa-solid fa-bus"></i>
+
+            </div>
+
+            <h3>Total Travel Emissions</h3>
+
+            <h2 id="travelTotal">
+                0.0 kg
+            </h2>
+
+        </div>
+
+        <div class="history-card">
+
+            <div class="history-icon green">
+
+                <i class="fa-solid fa-utensils"></i>
+
+            </div>
+
+            <h3>Total Food Emissions</h3>
+
+            <h2 id="foodTotal">
+                0.0 kg
+            </h2>
+
+        </div>
+
+        <div class="history-card">
+
+            <div class="history-icon yellow">
+
+                <i class="fa-solid fa-bolt"></i>
+
+            </div>
+
+            <h3>Total Electricity Emissions</h3>
+
+            <h2 id="electricityTotal">
+                0.0 kg
+            </h2>
+
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+
+    <div class="history-chart-grid">
+
+        <div class="history-chart-card">
+
+            <h2>
+                Monthly Emissions
+            </h2>
+
+            <canvas id="barChart"></canvas>
+
+        </div>
+
+        <div class="history-chart-card">
+
+            <h2>
+                Category Distribution
+            </h2>
+
+            <canvas id="doughnutChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- ACTIVITY TABLE -->
+
+    <div class="history-table-card">
+
+        <div class="table-header">
+
+            <h2>
+                Activity History
+            </h2>
+
+            <button
+                class="clear-btn"
+                onclick="clearHistory()"
+            >
+
+                Clear History
+
+            </button>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Category</th>
+                    <th>Activity</th>
+                    <th>Amount</th>
+                    <th>Emission</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="historyTableBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="history.js"></script>
+
+</body>
+</html>

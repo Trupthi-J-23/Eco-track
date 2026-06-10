@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EcoTrack Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <!-- CHART JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <div class="logo">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>EcoTrack</h2>
+
+                    <p>
+                        Your Sustainability Dashboard
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- NAVIGATION -->
+
+            <div class="nav">
+
+                <h4>NAVIGATION</h4>
+
+                <ul>
+
+                    <li class="active">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        Dashboard
+
+                    </li>
+
+                    
+
+                    <li onclick="window.location.href='history.html'">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        History & Trends
+
+                    </li>
+
+                    <li onclick="window.location.href='tips.html'">
+
+                         <i class="fa-solid fa-bullseye"></i>
+
+                         Tips & Challenges
+
+                    </li>
+
+                    <li onclick="window.location.href='profile.html'">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Profile
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <div class="avatar">T</div>
+
+            <div>
+
+                <h3>Trupthi J</h3>
+
+                <p>Making a difference</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>
+                    Welcome to Your Sustainability Dashboard
+                </h1>
+
+                <p>
+                    Track your carbon footprint and make a positive impact
+                </p>
+
+            </div>
+
+           <div class="top-buttons">
+
+    <!-- DARK MODE -->
+
+    <button
+        class="dark-btn"
+        onclick="toggleDarkMode()"
+    >
+
+        <i class="fa-solid fa-moon"></i>
+
+    </button>
+
+    <!-- DOWNLOAD PDF -->
+
+    
+    <button
+    class="pdf-btn"
+    onclick="downloadPDF()"
+>
+
+    Download Report
+
+</button>
+
+    <!-- CLEAR DATA -->
+
+    <button
+        class="clear-btn"
+        onclick="clearData()"
+    >
+
+        Clear Data
+
+    </button>
+
+    <!-- LOG ACTIVITY -->
+
+    <button
+        class="log-btn"
+        onclick="openModal()"
+    >
+
+        <i class="fa-solid fa-plus"></i>
+
+        Log Activity
+
+    </button>
+
+</div>
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="icon blue">
+
+                    <i class="fa-solid fa-calendar"></i>
+
+                </div>
+
+                <h3>Today's Emissions</h3>
+
+                <h1 id="todayEmission">
+
+                    0.0 <span>kg CO₂</span>
+
+                </h1>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon green">
+
+                    <i class="fa-solid fa-arrow-trend-down"></i>
+
+                </div>
+
+                <h3>This Week</h3>
+
+                <h1 id="weekEmission">
+
+                    0.0 <span>kg CO₂</span>
+
+                </h1>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon yellow">
+
+                    <i class="fa-solid fa-bullseye"></i>
+
+                </div>
+
+                <h3>This Month</h3>
+
+                <h1 id="monthEmission">
+
+                    0.0 <span>kg CO₂</span>
+
+                </h1>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon light">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                </div>
+
+                <h3>Total Tracked</h3>
+
+                <h1 id="totalEmission">
+
+                    0.0 <span>kg CO₂</span>
+
+                </h1>
+
+            </div>
+
+        </div>
+
+        <!-- CHARTS -->
+
+        <div class="charts">
+
+            <div class="chart-box">
+
+                <h2>Emissions by Category</h2>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+            <div class="chart-box">
+
+                <h2>Last 7 Days Trend</h2>
+
+                <canvas id="lineChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- RECENT ACTIVITIES -->
+
+        <div class="activities">
+
+            <h2>Recent Activities</h2>
+
+            <div id="activityList"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="activityModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Log Activity</h2>
+
+            <span
+                class="close-btn"
+                onclick="closeModal()"
+            >
+
+                &times;
+
+            </span>
+
+        </div>
+
+        <form id="activityForm">
+
+            <label>Category</label>
+
+            <select id="category">
+
+                <option value="Travel">
+                    Travel
+                </option>
+
+                <option value="Food">
+                    Food
+                </option>
+
+                <option value="Electricity">
+                    Electricity
+                </option>
+
+            </select>
+
+            <label>Activity Name</label>
+
+            <input
+                type="text"
+                id="activityName"
+                placeholder="Enter activity"
+                required
+            >
+
+            <label>Amount</label>
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter amount"
+                required
+            >
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+
+                Save Activity
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

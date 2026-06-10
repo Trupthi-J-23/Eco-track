@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EcoTrack - Tips & Challenges</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+<div class="challenge-page">
+
+    <!-- BACK BUTTON -->
+
+    <div
+        class="back-btn"
+        onclick="window.location.href='index.html'"
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Dashboard
+
+    </div>
+
+    <!-- HEADER -->
+
+    <div class="challenge-header">
+
+        <div>
+
+            <h1>
+                Sustainability Challenges
+            </h1>
+
+            <p id="challengeCount">
+                1 of 6 challenges completed
+            </p>
+
+        </div>
+
+        <!-- FILTERS -->
+
+        <div class="filters">
+
+            <button
+                class="filter-btn active-filter"
+                onclick="filterChallenges('All', this)"
+            >
+                All
+            </button>
+
+            <button
+                class="filter-btn"
+                onclick="filterChallenges('Travel', this)"
+            >
+                Travel
+            </button>
+
+            <button
+                class="filter-btn"
+                onclick="filterChallenges('Food', this)"
+            >
+                Food
+            </button>
+
+            <button
+                class="filter-btn"
+                onclick="filterChallenges('Electricity', this)"
+            >
+                Electricity
+            </button>
+
+            <button
+                class="filter-btn"
+                onclick="filterChallenges('General', this)"
+            >
+                General
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- QUICK TIPS -->
+
+    <h2 class="tips-heading">
+        Quick Tips
+    </h2>
+
+    <div class="tips-grid">
+
+        <!-- TIP 1 -->
+
+        <div class="tip-card">
+
+            <div class="tip-circle">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Switch to Public Transport
+                </h3>
+
+                <p>
+                    Using public transport twice a week
+                    can reduce your emissions greatly.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- TIP 2 -->
+
+        <div class="tip-card">
+
+            <div class="tip-circle">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Reduce Meat Consumption
+                </h3>
+
+                <p>
+                    Replace one meat-based meal weekly
+                    with plant-based food.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- TIP 3 -->
+
+        <div class="tip-card">
+
+            <div class="tip-circle">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Unplug Devices
+                </h3>
+
+                <p>
+                    Electronics consume standby energy.
+                    Unplug devices when not in use.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- TIP 4 -->
+
+        <div class="tip-card">
+
+            <div class="tip-circle">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Use LED Bulbs
+                </h3>
+
+                <p>
+                    LED bulbs use much less electricity
+                    and last longer.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- TIP 5 -->
+
+        <div class="tip-card">
+
+            <div class="tip-circle">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Reduce Water Heating
+                </h3>
+
+                <p>
+                    Lower your water heater temperature
+                    to reduce emissions.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- TIP 6 -->
+
+        <div class="tip-card">
+
+            <div class="tip-circle">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Buy Local Products
+                </h3>
+
+                <p>
+                    Local and seasonal products reduce
+                    transportation emissions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHALLENGES -->
+
+    <h2 class="challenge-title">
+        Sustainability Challenges
+    </h2>
+
+    <div
+        class="challenge-grid"
+        id="challengeGrid"
+    >
+
+        <!-- CARD 1 -->
+
+        <div
+            class="challenge-card completed"
+            data-category="Travel"
+        >
+
+            <div class="challenge-top">
+
+                <div class="left-top">
+
+                    <div class="challenge-icon done-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div class="difficulty medium">
+                        medium
+                    </div>
+
+                </div>
+
+                <div class="saving">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    -15kg/week
+
+                </div>
+
+            </div>
+
+            <h2>
+                Walk or Bike to Work Week
+            </h2>
+
+            <p>
+                Replace your car commute with walking
+                or biking for one week.
+            </p>
+
+            <button
+                class="complete-btn completed-btn"
+            >
+
+                Mark Incomplete
+
+            </button>
+
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div
+            class="challenge-card"
+            data-category="Travel"
+        >
+
+            <div class="challenge-top">
+
+                <div class="left-top">
+
+                    <div class="challenge-icon">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                    </div>
+
+                    <div class="difficulty hard">
+                        hard
+                    </div>
+
+                </div>
+
+                <div class="saving">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    -40kg/week
+
+                </div>
+
+            </div>
+
+            <h2>
+                Public Transport Champion
+            </h2>
+
+            <p>
+                Use only public transportation for one month.
+            </p>
+
+            <button class="complete-btn">
+
+                Mark Complete
+
+            </button>
+
+        </div>
+
+        <!-- CARD 3 -->
+
+        <div
+            class="challenge-card"
+            data-category="Food"
+        >
+
+            <div class="challenge-top">
+
+                <div class="left-top">
+
+                    <div class="challenge-icon">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                    </div>
+
+                    <div class="difficulty easy">
+                        easy
+                    </div>
+
+                </div>
+
+                <div class="saving">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    -8kg/week
+
+                </div>
+
+            </div>
+
+            <h2>
+                Meatless Monday Challenge
+            </h2>
+
+            <p>
+                Commit to plant-based meals every Monday.
+            </p>
+
+            <button class="complete-btn">
+
+                Mark Complete
+
+            </button>
+
+        </div>
+
+        <!-- CARD 4 -->
+
+        <div
+            class="challenge-card"
+            data-category="Electricity"
+        >
+
+            <div class="challenge-top">
+
+                <div class="left-top">
+
+                    <div class="challenge-icon">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                    </div>
+
+                    <div class="difficulty easy">
+                        easy
+                    </div>
+
+                </div>
+
+                <div class="saving">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    -5kg/week
+
+                </div>
+
+            </div>
+
+            <h2>
+                LED Lightbulb Upgrade
+            </h2>
+
+            <p>
+                Replace traditional bulbs with LED bulbs.
+            </p>
+
+            <button class="complete-btn">
+
+                Mark Complete
+
+            </button>
+
+        </div>
+
+        <!-- CARD 5 -->
+
+        <div
+            class="challenge-card"
+            data-category="Electricity"
+        >
+
+            <div class="challenge-top">
+
+                <div class="left-top">
+
+                    <div class="challenge-icon">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                    </div>
+
+                    <div class="difficulty easy">
+                        easy
+                    </div>
+
+                </div>
+
+                <div class="saving">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    -3kg/week
+
+                </div>
+
+            </div>
+
+            <h2>
+                Unplug Electronics at Night
+            </h2>
+
+            <p>
+                Turn off electronics before sleeping.
+            </p>
+
+            <button class="complete-btn">
+
+                Mark Complete
+
+            </button>
+
+        </div>
+
+        <!-- CARD 6 -->
+
+        <div
+            class="challenge-card"
+            data-category="General"
+        >
+
+            <div class="challenge-top">
+
+                <div class="left-top">
+
+                    <div class="challenge-icon">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                    </div>
+
+                    <div class="difficulty medium">
+                        medium
+                    </div>
+
+                </div>
+
+                <div class="saving">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    -12kg/week
+
+                </div>
+
+            </div>
+
+            <h2>
+                Weekend Vegan Challenge
+            </h2>
+
+            <p>
+                Go fully vegan during weekends for one month.
+            </p>
+
+            <button class="complete-btn">
+
+                Mark Complete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="tips.js"></script>
+
+</body>
+</html>
